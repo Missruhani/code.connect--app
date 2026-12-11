@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 // Layout Components
 import Navbar from './components/Navbar/Navbar';
-import Dashboardsidebar from './components/sidebar/Dashboardsidebar'; 
+import Dashboardsidebar from './components/Sidebar/Dashboardsidebar';
 import Footer from './components/Footer/Footer';
 
 // Pages
@@ -44,15 +44,18 @@ function App() {
           
           <div className="content-area">
             <Routes>
+              {/* PUBLIC ROUTES */}
               <Route path="/" element={<Home />} />
               <Route path="/explore" element={<Explore />} />
-              <Route path="/create" element={<CreatePost />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/settings" element={<Settings />} />
               <Route path="/topics" element={<CurrentTopics />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} /> 
               <Route path="/p/:id" element={<GenericPage />} />
+
+              {/* UNLOCKED ROUTES */}
+              <Route path="/create" element={<CreatePost />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/settings" element={<Settings />} />
             </Routes>
           </div>
         </div>

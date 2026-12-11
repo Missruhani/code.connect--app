@@ -24,3 +24,19 @@ dist-ssr
 *.sw?
 .env
 server/uploads   
+
+# Ignore heavy dependency folders
+node_modules/
+server/node_modules/
+
+# Ignore secret environment files
+.env
+server/.env
+*.env
+
+# Ignore production build folder
+dist/
+
+
+.env
+server/.env

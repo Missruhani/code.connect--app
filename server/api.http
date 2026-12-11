@@ -1,0 +1,69 @@
+### 0. SIGN UP A NEW USER
+POST http://localhost:5000/api/auth/signup
+Content-Type: application/json
+
+{
+  "username": "ruhanicodes",
+  "email": "ruhani@example.com", 
+  "password": "password123"
+}
+
+### 1. Test Signup
+POST http://localhost:5000/api/auth/signup
+Content-Type: application/json
+
+{
+  "username": "ruhani",
+  "email": "ruhani@example.com",
+  "password": "mysecretpassword"
+}
+
+### 2. Test Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ruhani@example.com",
+  "password": "mysecretpassword"
+}
+
+### 3. Test Get Me
+# Copy the token from the login response and replace <YOUR_TOKEN_HERE> below
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZDViNGZkN2ExN2YxODExNDQyYzQ0OCIsImlhdCI6MTc5MjM5MDM5NywiZXhwIjoxNzk0OTgyMzk3fQ.iNBqiJu1IOV8EnOB__tSN9oSGteVDlx7edqdYxlXP9k
+
+
+### 1. LOG IN TO GET YOUR VIP WRISTBAND (TOKEN)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ruhani@example.com", 
+  "password": "password123"
+}
+
+### 2. CREATE A NEW POST 
+# (Copy the token from step 1, and paste it right after "Bearer ")
+POST http://localhost:5000/api/posts
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZDViNGZkN2ExN2YxODExNDQyYzQ0OCIsImlhdCI6MTc5NTQ5MjgyMywiZXhwIjoxNzk4MDg0ODIzfQ.ZslsoHNoRegL_CGWbyVmpkT_pulJH07hD06J7a3pwvA
+
+
+{
+  "content": "Testing my backend post routes!",
+  "codeSnippet": "console.log('Post created successfully');",
+  "language": "javascript"
+}
+
+### 3. FETCH ALL POSTS (No token needed to view the feed)
+GET http://localhost:5000/api/posts
+
+### 4. LIKE / UNLIKE A POST
+PUT http://localhost:5000/api/posts/6b050e96e67580a222977a61/like
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZDViNGZkN2ExN2YxODExNDQyYzQ0OCIsImlhdCI6MTc5NTQ5MjgyMywiZXhwIjoxNzk4MDg0ODIzfQ.ZslsoHNoRegL_CGWbyVmpkT_pulJH07hD06J7a3pwvA
+
+### 5. TEST SEARCH POSTS
+GET http://localhost:5000/api/posts?search=javascript
+
+### 6. TEST USER PROFILE POSTS
+GET http://localhost:5000/api/posts/user/6ad5b4fd7a17f1811442c448
